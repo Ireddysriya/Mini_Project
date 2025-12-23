@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards with Graphs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: -moz-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%),-moz-linear-gradient(top,  rgba(57,173,219,.25) 0%, rgba(42,60,87,.4) 100%), -moz-linear-gradient(-45deg,  #670d10 0%, #092756 100%);
+	background: -webkit-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%), -webkit-linear-gradient(top,  rgba(57,173,219,.25) 0%,rgba(42,60,87,.4) 100%), -webkit-linear-gradient(-45deg,  #670d10 0%,#092756 100%);
+	background: -o-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%), -o-linear-gradient(top,  rgba(57,173,219,.25) 0%,rgba(42,60,87,.4) 100%), -o-linear-gradient(-45deg,  #670d10 0%,#092756 100%);
+	background: -ms-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%), -ms-linear-gradient(top,  rgba(57,173,219,.25) 0%,rgba(42,60,87,.4) 100%), -ms-linear-gradient(-45deg,  #670d10 0%,#092756 100%);
+	background: -webkit-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%), linear-gradient(to bottom,  rgba(57,173,219,.25) 0%,rgba(42,60,87,.4) 100%), linear-gradient(135deg,  #670d10 0%,#092756 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#3E1D6D', endColorstr='#092756',GradientType=1 );
+
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* overflow: hidden; */
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            /* object-fit: cover; */
+        }
+
+        .card-details {
+            padding: 15px;
+        }
+
+        .card-details h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .card-details p {
+            font-size: 1em;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container"> <!-- Card 1 -->
+        <div class="card">
+            <img src="/static/Images/D-Tree Regressor.png" alt="Graph 1">
+            <div class="card-details">
+                <h3>D-Tree Regressor</h3>
+                <p>A Decision Tree Regressor is a machine learning algorithm that predicts continuous
+                     values by splitting data into subsets based on feature values and calculating the 
+                     average target value in each leaf.</p>
+                <h4>Mean Abs Error:</h4> <p>47.72370796684196</p>
+                <h4> Mean Sq Error:</h4> <p>4046.198045552491</p>
+                <h4> Root Mean Error:</h4> <p>63.609732317881125</p>
+            </div> </div><!-- Card 2 --><div class="card">
+            <img src="/static/Images/Random Forest Regressor.png" alt="Graph 2">
+            <div class="card-details">
+                <h3>Random Forest Regressor</h3>
+                <p>A Random Forest Regressor is an ensemble learning model that uses multiple decision 
+                    trees to improve prediction accuracy by averaging their outputs.</p>
+                <h4>Mean Abs Error:</h4><p>39.997045990670046</p>
+                <h4>Mean Sq Error:</h4><p>2996.012812194299</p>
+                <h4>Root Mean Error:</h4><p>54.73584577033864</p>
+            </div>
+        </div><!-- Card 3 --> <div class="card">
+            <img src="/static/Images/linearRegreession_residuals.png" alt="Graph 3">
+            <div class="card-details">
+                <h3>Linear Regression</h3>
+                <p>Linear regression is a statistical method used to model the relationship between a dependent 
+                    variable and one or more independent variables by fitting a linear equation to the data.</p>
+                <h4>Mean Abs Error:</h4><p>55.12183806894885</p>
+                <h4>Mean Sq Error:</h4><p>5157.172338744652</p>
+                <h4>Root Mean Error:</h4><p>71.81345513721402</p>
+            </div>
+        </div><!-- Card 4 --> <div class="card">
+            <img src="/static/Images/Lasso_Regression.png" alt="Graph 4">
+            <div class="card-details">
+                <h3>Lasso Regression</h3>
+                <p>Lasso regression is a type of linear regression that uses L1 regularization to 
+                    shrink some coefficients to zero, aiding in feature selection and preventing overfitting.</p>
+                <h4>Mean Abs Error:</h4><p> 55.12788944429777</p>
+                <h4>Mean Sq Error:</h4><p>5150.7554529524905</p>
+                <h4>Root Mean Error:</h4><p> 71.76876376915301</p>
+            </div></div> <!-- Card 5 -->
+        <div class="card">
+            <img src="/static/Images/RidgeRegression_residuals.png" alt="Graph 5">
+            <div class="card-details">
+                <h3>Ridge Regression</h3>
+                <p>Ridge regression is a linear regression technique that 
+                    applies L2 regularization to penalize large coefficients and reduce overfitting.</p>
+                <h4>Mean Abs Error:</h4><p>55.09921645502388</p>
+                <h4>Mean Sq Error:</h4><p> 5169.477808011693</p>
+                <h4>Root Mean Error:</h4><p>71.89908071743125</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

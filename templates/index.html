@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <title>AQI Preiction</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+* {
+  box-sizing: border-box;
+}
+/* Create three equal columns that floats next to each other */
+.column {
+  float: left;
+  width: 29.33%;
+  padding: 10px;
+  /* height: 300px;  */
+  /* Should be removed. Only for demonstration */
+}
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* overflow: hidden; */
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            /* object-fit: cover; */
+        }
+        .card-details {
+            padding: 15px;
+        }
+        .card-details h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .card-details p {
+            font-size: 1em;
+            color: #555;
+        }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="column">
+    <h2 align=center>Air Quality Index</h2>
+  </div> <div class="column" >
+    <form action="{{ url_for('predict')}}"method="post">
+    	<form action="{{ url_for('predict')}}"method="post">
+    	<input type="text" name="T" placeholder="T -- Average Temperature (°C)" required="required" />
+        <input type="text" name="TM" placeholder="TM -- Maximum temperature (°C)" required="required" />
+		<input type="text" name="Tm" placeholder="Tm -- Minimum temperature (°C)" required="required" />
+		<input type="text" name="H" placeholder="H -- Average relative humidity (%)" required="required" />
+    <input type="text" name="PP" placeholder="PP -- TotalRainfall" required="required" />
+		<input type="text" name="VV" placeholder="VV -- Average visibility (Km)" required="required" />
+		<input type="text" name="V" placeholder="V -- Average wind speed (Km/h)" required="required" />
+		<input type="text" name="VM" placeholder="VM -- Maximum sustained wind speed (Km/h)" required="required" />
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+    </form></div>
+ <div class="column" ><div class="container">
+      <div class="card"><div class="card-details" 
+            onclick="window.location.href='{{ url_for( 'Details') }}';">
+                <h3>Random forest Prediction</h3>
+                <p>{{ random_forest_result_txt }}</p>
+            </div> </div>
+        <div class="card"><div class="card-details"
+          onclick="window.location.href='{{ url_for( 'Details') }}';">
+              <h3>lasso Prediction</h3>
+              <p>{{ lasso_result_txt }}</p>
+          </div> </div>
+      <div class="card"> <div class="card-details"
+        onclick="window.location.href='{{ url_for( 'Details') }}';">
+            <h3>d_Tree Prediction</h3>
+            <p>{{ d_tree_result_txt }}</p>
+        </div></div>
+    <div class="card">
+      <div class="card-details"
+      onclick="window.location.href='{{ url_for( 'Details') }}';">
+          <h3>LinReg Prediction</h3>
+          <p>{{ linreg_result_txt }}</p>
+      </div> </div> <div class="card"><div class="card-details"
+    onclick="window.location.href='{{ url_for( 'Details') }}';">
+        <h3>Ridge Prediction</h3>
+        <p>{{ ridge_result_txt }}</p>
+    </div>
+</div>
+        </div>
+  </div>
+ </div>
+</div>
+</body>
+</html>
